@@ -1,0 +1,16 @@
+{
+  "Dockerfile": {
+    "type": "container",
+    "alternate": "entrypoint.sh"
+  },
+  "entrypoint.sh": {
+    "type": "script",
+    "alternate": "Dockerfile"
+  },
+  ".github/workflows/*.yml": {
+    "type": "workflow"
+  },
+  "docker-compose.yml": {
+    "type": "compose"
+  }
+}

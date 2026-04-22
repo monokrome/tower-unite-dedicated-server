@@ -1,0 +1,26 @@
+services:
+  tower-unite:
+    image: ghcr.io/monokrome/tower-unite-dedicated-server:latest
+    container_name: tower-unite
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      - "7777:7777/udp"
+      - "27015:27015/udp"
+      - "27016:27016/udp"
+    volumes:
+      - tu-data:/home/steam/towerunite
+    environment:
+      SERVER_TITLE: "My Tower Unite Condo"
+      MAX_PLAYERS: "32"
+      STEAM_LOGIN_TOKEN: "${STEAM_LOGIN_TOKEN:?set in .env}"
+      TOWER_LOGIN_TOKEN: "${TOWER_LOGIN_TOKEN:?set in .env}"
+      ADMIN_STEAM_IDS: "${ADMIN_STEAM_IDS:-}"
+      CONDO_MAP: "/Game/Maps/C_Condo"
+      CONDO_AUTO_SAVE: "True"
+      CONDO_BACKUPS_ENABLED: "True"
+      PORT: "7777"
+      QUERY_PORT: "27016"
+
+volumes:
+  tu-data:
